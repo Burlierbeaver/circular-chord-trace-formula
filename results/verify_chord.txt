@@ -1,0 +1,70 @@
+Verification for arXiv:2509.05845v1 -- chromatic counts of C_n^(3)
+
+== 1. P(C_n^(3),3): paper's Table 1 vs exact computation ==
+ n   Table1    transfer   backtracking
+  6        42         42           42  ok
+  7         0          0            0  ok
+  8         0          0            0  ok
+  9        18         18           18  ok
+ 10       186        186          186  ok
+ 11        66         66           66  ok
+ 12         0          0            0  ok
+ 13       234        234          234  ok
+ 14       930        930          930  ok
+ 15       750        750          750  ok
+ 16         0          0            0  ok
+ 17      2244       2244         2244  ok
+ 18      4578       4578         4578  ok
+ 19      6498       6498         6498  ok
+ 20       120        120          120  ok
+ 21     18354      18354        18354  ok
+ 22     22314      22314        22314  ok
+ 23     50922      50922        50922  ok
+ 24      2496       2496         2496  ok
+ 25    139500     139500            -  ok
+ 26    111390     111390            -  ok
+ 27    378504     378504            -  ok
+ 28     22008      22008            -  ok
+ 29   1019466    1019466            -  ok
+ 30    559302     559302            -  ok
+ 31   2730294    2730294            -  ok
+ 32    169536     169536            -  ok
+ 33   7279668    7279668            -  ok
+ 34   2825406    2825406            -  ok
+ 35  19341210   19341210            -  ok
+Table 1 correct for all 6 <= n <= 35: True (backtracking cross-check for n <= 24)
+
+== 2. Window matrix A of Theorem 3.1 (12 states) ==
+ det(xI - A) = x^12 - 3x^10 + 2x^6 + 3x^4 - 2x^3 - 1
+ equals (x-1)^2 (x^2-x-1)(x^2+x+1)(x^3+x^2+1)^2 : True
+ paper's factorisation (x^2-x-1)(x^2+x+1)(x^3+x^2+1)^2 has degree 10 (A is 12x12)
+ so A has the eigenvalue 1 with multiplicity 2; it contributes exactly the constant 2.
+ odd n:  tr(A^n) == P(C_n^(3),3) exactly: True (7 <= n <= 39)
+ odd n:  Theorem 3.4 closed form correct: True
+ n=9: tr(A^9) = 18 (paper: 16), P = 18
+ even n: tr(A^n) vs P: n=6: 42 vs 42, n=8: 90 vs 0, n=10: 216 vs 186, n=12: 522 vs 0, n=14: 1266 vs 930, n=16: 3114 vs 0, n=18: 7728 vs 4578, n=20: 19308 vs 120
+
+== 3. Order of the recurrence along odd n (paper: 'order-7') ==
+ minimal recurrence order of P(C_n^(3),3), n = 7,9,...,39 : 8
+ minimal recurrence order of tr(A^n), n = 1..40           : 8 
+
+== 4. Paired-window matrix of Theorem 3.5, as described ==
+ without chord check in transitions (54 states):
+   n=6: 12 vs 42, n=8: 114 vs 0, n=10: 180 vs 186, n=12: 858 vs 0, n=14: 1932 vs 930, n=16: 7074 vs 0, n=18: 18660 vs 4578, n=20: 61098 vs 120, n=22: 173052 vs 22314, n=24: 539634 vs 2496
+ with chord check in transitions (54 states):
+   n=6: 0 vs 42, n=8: 114 vs 0, n=10: 0 vs 186, n=12: 522 vs 0, n=14: 0 vs 930, n=16: 2130 vs 0, n=18: 72 vs 4578, n=20: 10338 vs 120, n=22: 792 vs 22314, n=24: 50658 vs 2496
+
+== 5. Correct construction for even n: twisted closure ==
+ P(C_2m^(3),3) == tr(L^m Pi) for 3 <= m <= 20 (n = 6..40): True (checked against backtracking/Table 1 above)
+ symmetric part:      det(xI - L+) = x^27 - 3x^26 + 2x^24 + 12x^22 - 10x^21 + 18x^20 - 9x^19 - 29x^18 + 6x^17 - 72x^16 + 6x^15 - 12x^14 + 3x^13 + 45x^12 + 33x^11 + 39x^10 + 26x^9 - 6x^8 - 18x^7 - 22x^6 - 15x^5 - 3x^4 + x^3 + 3x^2 + 3x + 1
+ antisymmetric part:  det(xI - L-) = x^27 + 3x^26 - 2x^24 - 12x^22 - 10x^21 - 18x^20 - 9x^19 + 21x^18 - 6x^17 + 36x^16 + 14x^15 + 12x^14 + 15x^13 - 45x^12 + 9x^11 - 15x^10 + 2x^9 + 6x^8 - 18x^7 + 14x^6 - 3x^5 + 3x^4 + x^3 - 3x^2 + 3x - 1
+ det(xI-L+) = (x-1)(x^4+x^3+2x^2+1)(x^4-x^3-2x^2-2x-1)(x^9-x^8-x^7+x^6-3x^5-x^3-x^2+x+1)^2 : True
+ det(xI-L-) = (x+1)(x^4+x^3-1)(x^4-x^3-2x+1)(x^9+x^8-x^7+3x^6-x^5-x^3-x^2+x-1)^2   : True
+ tr(L^m Pi) == tr(L+^m) - tr(L-^m) for 1 <= m <= 20: True
+ multiplicity of x = -1 in det(xI-L+): 0 ; in det(xI-L-): 1
+ multiplicity of x = +1 in det(xI-L+): 1 ; in det(xI-L-): 0
+ Hence in the (unique) representation P(C_2m^(3),3) = sum_lambda c_lambda lambda^m the base
+ lambda = -1 has coefficient c = 0 - 1 = -1 < 0. For any complex matrix B, tr(B^m) =
+ sum_lambda mult(lambda) lambda^m with mult >= 1. So no matrix B (of any size) satisfies
+ tr(B^m) = P(C_2m^(3),3) for all large m, and no matrix A satisfies tr(A^n) = P(C_n^(3),3)
+ for all large n (take B = A^2). Theorems 3.1 and 3.5 of arXiv:2509.05845v1 fail for k = q = 3.

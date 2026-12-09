@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "No Trace Formula for 3-Colourings of Even Circular Chord Graphs"
+type: software
+authors:
+  - family-names: Laclair
+    given-names: Jack
+    affiliation: "University of Oklahoma"
+version: 1.0.0
+date-released: 2026-12-08
+repository-code: "https://github.com/Burlierbeaver/circular-chord-trace-formula"
+license: MIT
+keywords:
+  - chromatic polynomial
+  - circulant graph
+  - transfer matrix
+  - linear recurrence
+  - counterexample
+abstract: "The trace formulas of Theorems 3.1 and 3.5 of arXiv:2509.05845v1 fail for even circular chord graphs C_n^(3): no matrix trace reproduces the even-n 3-colouring counts. The odd-n closed form is correct once a missing double eigenvalue is included."
+references:
+  - type: article
+    title: "Golden ratio growth and phase transitions in chromatic counts of circular chord graphs"
+    authors:
+      - family-names: Lopez-Bonilla
+        given-names: Rogelio N.
+      - family-names: Allagan
+        given-names: Julian
+      - family-names: Langley
+        given-names: Shawn M.
+      - family-names: Clinton
+        given-names: Angel J.
+    year: 2025
+    url: "https://arxiv.org/abs/2509.05845"
+    identifiers:
+      - type: doi
+        value: 10.48550/arXiv.2509.05845
